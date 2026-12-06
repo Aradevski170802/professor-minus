@@ -145,7 +145,7 @@ const V = (() => {
     const g = st.gen;
     const a = el.animate(frames, { duration: o.dur ?? 650, easing: o.ease ?? EASE, delay: o.delay ?? 0, fill: 'both' });
     return new Promise(r => { const fin = () => { pend.delete(fin); r(); }; pend.add(fin); a.finished.then(fin, fin); })
-      .then(() => { try { a.commitStyles(); } catch (e) { setStyle(el, frames[frames.length - 1]); } a.cancel(); alive(g); });
+      .then(() => { setStyle(el, frames[frames.length - 1]); a.cancel(); alive(g); });
   }
   const soft = p => p.catch(e => { if (!(e instanceof Abort)) console.error(e); });
   function tween(dur, fn, ease = easeIO) {
@@ -316,7 +316,7 @@ const V = (() => {
         await Promise.all(ps);
       } else if (this.o.fx === 'type') {
         const els = this.order.map(k => this.map.get(k)); els.forEach(e => e.style.opacity = 0);
-        for (const e of els) { SND.tick(); await anim(e, [{ opacity: 0, translate: '0 30px', scale: '.6' }, { opacity: 1, translate: '0 0', scale: '1' }], { dur: 260, ease: BACK }); }
+        try { for (const e of els) { SND.tick(); await anim(e, [{ opacity: 0, translate: '0 30px', scale: '.6' }, { opacity: 1, translate: '0 0', scale: '1' }], { dur: 260, ease: BACK }); } } finally { els.forEach(e => { e.style.opacity = '1'; }); }
       } else if (this.o.fx !== 'none') await enter(this.el, this.o.fx);
       alive(g);
     }
@@ -405,12 +405,12 @@ const V = (() => {
     constructor(o = {}) { this.o = Object.assign({ x: 960, y: 250, gap: 128, max: 820, size: 80 }, o); this.lines = []; }
     get last() { return this.lines[this.lines.length - 1]; }
     async line(spec, o = {}) {
-      const prev = this.last;
+      const g = st.gen, prev = this.last;
       let y = prev ? prev.o.y + (o.gap ?? this.o.gap) : this.o.y;
       if (y > this.o.max) { await this.shift(y - this.o.max); y = this.o.max; }
       this.lines.forEach(l => l.unframe());
       const e = new Eq(spec, Object.assign({ x: this.o.x, y, size: this.o.size, from: o.from === undefined ? prev : o.from }, o));
-      this.lines.push(e); await e.ready; return e;
+      this.lines.push(e); await e.ready; alive(g); return e;
     }
     async shift(dy) {
       const g = st.gen;
