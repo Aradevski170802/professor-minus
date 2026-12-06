@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коледна мисия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<section id="intro">
+  <div class="introCard">
+    <svg class="introArt" viewBox="0 0 600 260" aria-hidden="true">
+      <defs><linearGradient id="iSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a24"/><stop offset="1" stop-color="#2c3f86"/></linearGradient><linearGradient id="iSl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8343f"/><stop offset="1" stop-color="#8e1520"/></linearGradient></defs>
+      <rect width="600" height="260" rx="18" fill="url(#iSky)"/>
+      <circle cx="470" cy="80" r="52" fill="#fff6d6"/>
+      <g fill="#fff">
+        <circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="90" r="1.2"/><circle cx="230" cy="30" r="1.8"/><circle cx="320" cy="70" r="1.2"/><circle cx="560" cy="160" r="1.4"/><circle cx="380" cy="20" r="1.5"/>
+      </g>
+      <path d="M0 200q150-40 300-10t300-10v80H0z" fill="#e9f1ff"/>
+      <g class="flySleigh">
+        <path d="M250 120h110q14 0 14 14v20q0 14-14 18H270q-18-4-22-22z" fill="url(#iSl)"/><path d="M240 180h130q12 0 14-10" stroke="#d8b04a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M282 120q-6-30 22-36q30 4 22 36z" fill="#8b6a3e"/>
+        <g fill="#8b5a2e"><ellipse cx="420" cy="140" rx="26" ry="11"/><path d="M440 132l14-14" stroke="#a87a4a" stroke-width="4"/><ellipse cx="480" cy="128" rx="26" ry="11"/><path d="M500 120l14-14" stroke="#a87a4a" stroke-width="4"/></g>
+        <path d="M374 150L410 142L470 130" stroke="#d8b04a" stroke-width="2" fill="none"/>
+      </g>
+      <text x="300" y="238" text-anchor="middle" font-family="Lobster" font-size="22" fill="#b8282f">До полунощ остават 45 минути…</text>
+    </svg>
+    <h1>Коледна мисия</h1>
+    <p class="sub">Спасете шейната на Дядо Коледа!</p>
+    <p>Злият таласъм <b>Мразко</b> замрази работилницата на Дядо Коледа и скри трите вълшебни кристала на шейната. Вие сте отбор от елфи-детективи. Разгледайте стаите, намерете скритите предмети, отключете катинарите и решете задачите — преди часовникът да удари полунощ!</p>
+    <ul class="rules">
+      <li><b>3 стаи</b> и <b>12 загадки</b>. Натискайте предметите в стаята.</li>
+      <li>Намерените предмети отиват в <b>раницата</b> долу.</li>
+      <li>Всяка загадка има <b>2 подсказки</b>. Грешните опити замразяват катинара!</li>
+      <li>Пуснете звука. Хартия и молив много помагат.</li>
+    </ul>
+    <form id="startForm" autocomplete="off">
+      <label for="teamIn">Име на отбора</label>
+      <div class="row"><input id="teamIn" maxlength="30" placeholder="напр. Снежните елфи"><button class="go" type="submit">Започни мисията</button></div>
+      <p id="teamErr" class="err" hidden>Напишете име на отбора (поне 2 букви).</p>
+    </form>
+    <div id="contBox" hidden><p class="small">Има запазена игра на отбор <b id="contTeam"></b>.</p><button class="ghost" id="btnCont">Продължи играта</button></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header id="top">
+    <div class="brand"><span class="logo">Коледна мисия</span><span class="team">отбор <b id="teamName"></b></span></div>
+    <nav id="tabs"></nav>
+    <div class="right">
+      <div class="progress" title="Решени загадки"><div class="bar"><i id="prog"></i></div><span id="progT">0 / 12</span></div>
+      <div id="timer" title="Време до полунощ">45:00</div>
+      <button id="bSound" class="tiny">♪ Музика</button>
+      <button id="bTeacher" class="tiny">Учител</button>
+    </div>
+  </header>
+  <main id="stageWrap">
+    <div id="stage">
+      <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"></svg>
+      <button id="navL" class="nav l" hidden></button>
+      <button id="navR" class="nav r" hidden></button>
+      <div id="tip"></div>
+      <div id="rotate">Завъртете телефона хоризонтално за по-голяма картина</div>
+    </div>
+  </main>
+  <footer id="inv"><span class="invT">Раница</span><div id="invItems"></div></footer>
+</div>
+
+<div id="modal" hidden><div class="panel" role="dialog" aria-modal="true"><button class="x" aria-label="Затвори">×</button><div id="mBody"></div></div></div>
+<div id="win" hidden>
+  <svg class="winSky" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="1420" cy="120" r="90" fill="#fff6d6"/>
+    <g class="winSleigh"><path d="M0 0h150q20 0 20 20v26q0 20-20 26H30Q6 66 0 40z" fill="#e0283a"/><path d="M-16 86h190q16 0 20-14" stroke="#d8b04a" stroke-width="6" fill="none"/><path d="M30 0q-8-40 30-48q40 6 30 48z" fill="#8b6a3e"/>
+      <g fill="#6b4120"><ellipse cx="250" cy="30" rx="40" ry="16"/><ellipse cx="340" cy="14" rx="40" ry="16"/><path d="M280 20l20-20M370 4l20-20" stroke="#ffd23f" stroke-width="6"/></g><path d="M170 40L230 30L320 14" stroke="#d8b04a" stroke-width="3" fill="none"/></g>
+  </svg>
+  <div id="winBody"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="gen.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
