@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Златният жълъд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lobster&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="intro">
+  <div class="card introCard">
+    <svg class="introArt" viewBox="0 0 600 240" aria-hidden="true">
+      <rect width="600" height="240" rx="18" fill="#2f5d3a"/>
+      <circle cx="510" cy="60" r="34" fill="#f6efdc" opacity=".9"/>
+      <g fill="#24492d"><path d="M0 240V150l40-60 40 60 30-80 40 80 40-50 40 50V240z"/><path d="M380 240V160l40-70 40 70 30-60 40 60 30-40 40 40V240z"/></g>
+      <g transform="translate(300 128)"><ellipse cx="0" cy="44" rx="70" ry="10" fill="#1d3a24"/>
+        <path d="M-42-8a42 46 0 0 0 84 0z" fill="#e5a823" stroke="#a87412" stroke-width="4"/><path d="M-48-10q48-44 96 0q-48 12-96 0z" fill="#8a5a2b" stroke="#5a3a1b" stroke-width="4"/><path d="M0-34v-18" stroke="#5a3a1b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-22 6q6 18 16 26" stroke="#fff6cf" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></g>
+      <g transform="translate(150 150) rotate(-18)"><circle r="34" fill="none" stroke="#f6efdc" stroke-width="9"/><circle r="34" fill="#cfe8ff" opacity=".25"/><path d="M24 24l40 40" stroke="#8a5a2b" stroke-width="14" stroke-linecap="round"/></g>
+      <text x="300" y="222" text-anchor="middle" font-family="Caveat" font-size="26" fill="#f6efdc">Дело № 1 · Горското селце</text>
+    </svg>
+    <h1>Детективът и Златният жълъд</h1>
+    <p>Утре е Горската олимпиада по математика, а наградата — <b>Златният жълъд</b> — изчезна от музея! Инспектор <b>Костенурката Кина</b> е много мъдра, но и много бавна. Затова има нужда от бърз и умен помощник-детектив. От теб!</p>
+    <ul class="rules">
+      <li>Обиколи <b>8 места</b> в селцето. Всяко крие загадка.</li>
+      <li>За всяка решена загадка получаваш <b>улика</b> в тефтера.</li>
+      <li>Зачерквай заподозрените, които не пасват на уликите — и накрая хвани крадеца!</li>
+      <li>Няма бързане. Ако се затрудниш — има подсказки.</li>
+    </ul>
+    <form id="startForm" autocomplete="off">
+      <label for="nameIn">Как се казва детективът?</label>
+      <div class="row"><input id="nameIn" maxlength="24" placeholder="твоето име"><button class="btn" type="submit">Започни разследването</button></div>
+      <p id="nameErr" class="err" hidden>Напиши името си.</p>
+    </form>
+    <div id="contBox" hidden><button class="btn ghost" id="btnCont">Продължи разследването на <b id="contName"></b></button></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header id="top">
+    <span class="logo">Златният жълъд</span>
+    <span class="who">детектив <b id="detName"></b></span>
+    <div class="topR"><span id="progT" class="prog"></span><button id="bSound" class="tiny">Звук: да</button><button id="bTeacher" class="tiny">За учителя</button></div>
+  </header>
+  <nav id="mTabs"><button data-v="map" class="cur">Карта</button><button data-v="book">Тефтер <span id="newDot" hidden></span></button></nav>
+  <main id="main">
+    <section id="mapWrap" class="view cur" data-v="map"><svg id="map" viewBox="0 0 1000 720" aria-label="Карта на селцето"></svg><p id="mapTip" class="tipLine"></p></section>
+    <section id="book" class="view" data-v="book">
+      <h2>Тефтерът на детектива</h2>
+      <h3>Заподозрени</h3>
+      <p class="small">Натисни заподозрян, за да го зачеркнеш (или върнеш).</p>
+      <div id="suspects"></div>
+      <h3>Улики</h3>
+      <ol id="clues"></ol>
+    </section>
+  </main>
+</div>
+
+<div id="modal" hidden><div class="panel" role="dialog" aria-modal="true"><button class="x" aria-label="Затвори">×</button><div id="mBody"></div></div></div>
+<div id="toast" role="status"></div>
+<script src="game.js"></script>
+</body>
+</html>
